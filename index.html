@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1e293b">
+  <meta name="description" content="複数行のコマンドを1行にまとめて、リモートデスクトップ経由でターミナルに貼り付けても途中で実行されないようにするツール">
+  <title>改行なくし</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>改行なくし</h1>
+    <p class="sub">複数行のコマンドを1行にして、貼り付け時の途中実行を防ぎます</p>
+  </header>
+
+  <main>
+    <section class="panel">
+      <div class="panel-head">
+        <label for="input">入力</label>
+        <div class="btns">
+          <button id="paste" type="button">貼り付け</button>
+          <button id="clear" type="button" class="ghost">クリア</button>
+        </div>
+      </div>
+      <textarea id="input" spellcheck="false" autocomplete="off" autocapitalize="off"
+        placeholder="ここに複数行のコードを貼り付け&#10;例:&#10;cd /var/www&#10;git pull&#10;npm install"></textarea>
+    </section>
+
+    <section class="options">
+      <fieldset>
+        <legend>行のつなぎ方</legend>
+        <label><input type="radio" name="joiner" value="space"> スペース</label>
+        <label><input type="radio" name="joiner" value="semicolon" checked> <code>; </code>（順に実行）</label>
+        <label><input type="radio" name="joiner" value="and"> <code> &amp;&amp; </code>（失敗で停止）</label>
+        <label><input type="radio" name="joiner" value="none"> なし（詰める）</label>
+        <label class="custom"><input type="radio" name="joiner" value="custom"> 任意:
+          <input type="text" id="customJoiner" value=" " size="6" spellcheck="false"></label>
+      </fieldset>
+      <fieldset>
+        <legend>オプション</legend>
+        <label><input type="checkbox" id="trim" checked> 行頭・行末の空白を削除</label>
+        <label><input type="checkbox" id="dropEmpty" checked> 空行を削除</label>
+        <label><input type="checkbox" id="continuation" checked> 行末の <code>\</code>（行継続）を処理</label>
+        <label><input type="checkbox" id="dropComments" checked> <code>#</code> で始まるコメント行を削除</label>
+        <label><input type="checkbox" id="autoCopy" checked> 入力したら自動でコピー</label>
+      </fieldset>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <label for="output">出力（1行）</label>
+        <div class="btns">
+          <span id="stats" class="stats"></span>
+          <button id="copy" type="button" class="primary">コピー</button>
+        </div>
+      </div>
+      <textarea id="output" readonly spellcheck="false"></textarea>
+      <p id="warn" class="warn" hidden></p>
+    </section>
+  </main>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
